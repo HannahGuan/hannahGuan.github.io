@@ -387,22 +387,7 @@
 </ul>
 </div>
 </nav>
-<header class="page-header"><div class="container"><h1>Theory of Mind or Theory of Benchmarks?</h1><p>A Convergent and Discriminant Validity Audit of LLM Theory-of-Mind Benchmarks</p><p class="report-meta" style="margin-top:0.6rem;">Hannah Guan &amp; Joey Ji<br/>CS321M: AI Measurement Science</p><div class="report-actions"><a href="../index.html#projects">← Back to projects</a></div></div></header><main class="section"><div class="container"><article class="report"><div class="abstract"><p class="label">Abstract</p><p>Do current Theory-of-Mind (ToM) benchmarks measure a coherent
-construct, or merely benchmark-specific artifacts? We conduct a
-psychometric audit of three ToM benchmarks sharing a five-category
-mental-state taxonomy but differing sharply in design. Across all shared
-categories, the benchmarks converge strongly on the same model rankings;
-classical-test-theory filtering further strengthens this agreement while
-revealing that published item counts substantially overstate genuine
-measurement capacity. Exploratory factor analysis identifies a single
-dominant latent factor rather than five separable mental-state
-dimensions. Discriminant-validity tests show that ToM performance
-correlates with, but is not reducible to, general language ability.
-These findings support treating current ToM benchmarks as coherent but
-imprecise instruments whose scores remain partly confounded with general
-language competence. This work also lays the groundwork for interactive
-and adaptive ToM item design, a necessary step before tackling the
-harder problem of calibrating signal from noise under interaction.</p>
+<header class="page-header"><div class="container"><h1>Theory of Mind or Theory of Benchmarks?</h1><p>A Convergent and Discriminant Validity Audit of LLM Theory-of-Mind Benchmarks</p><p class="report-meta" style="margin-top:0.6rem;">Hannah Guan &amp; Joey Ji<br/>CS321M: AI Measurement Science</p><div class="report-actions"><a href="../index.html#projects">← Back to projects</a></div></div></header><main class="section"><div class="container"><article class="report"><div class="abstract"><p class="label">Abstract</p><p>Do current Theory-of-Mind (ToM) benchmarks measure a coherent construct, or merely benchmark-specific artifacts? We conduct a psychometric audit of three ToM benchmarks sharing a five-category mental-state taxonomy but differing substantially in design. Across 27 language models, the benchmarks exhibit strong agreement in model rankings across all shared categories. Classical test theory filtering further strengthens this agreement, while revealing that approximately 27–34% of items exhibit limited discrimination within the current model panel. Exploratory factor analysis suggests a dominant shared performance dimension rather than five clearly separable mental-state dimensions. Discriminant-validity analyses show that cross-benchmark agreement is not fully accounted for by two measures of general language ability. Together, these findings provide evidence of shared structure across current ToM benchmarks while highlighting unresolved questions about the specificity and precision of the abilities they measure. This work lays a methodological foundation for developing and validating interactive measures of theory of mind.</p>
 </div><nav aria-label="Table of contents" class="toc"><p class="label">Contents</p><ol><li><a href="#sec:intro">1. Introduction &amp; Background</a></li><li><a href="#sec:methods">2. Methods</a></li><li><a href="#sec:results">3. Results</a></li><li><a href="#sec:discussion">4. Discussion</a></li><li><a href="#sec:conclusion">5. Conclusion</a></li><li><a href="#app:panel">A. Model panel and per-benchmark accuracies</a></li><li><a href="#app:core-tables">B. Core results tables</a></li><li><a href="#app:atoms-map">C. AToMS construct mapping</a></li><li><a href="#app:retention">D. Per-category item retention after Stage-2
 filter</a></li><li><a href="#app:integrity">E. Response matrix integrity</a></li><li><a href="#app:sampleloss">F. Stage-3 cross-fit sample loss</a></li><li><a href="#app:discriminant">G. Discriminant validity: full pairwise
 statistics</a></li><li><a href="#references">References</a></li></ol></nav><h2 id="sec:intro">1. Introduction &amp; Background</h2>
@@ -502,10 +487,7 @@ pre-filter in every pairwise comparison, with item filtering yielding a
 positive improvement in agreement for 14 of the 15 pairwise-category
 tests. The sole exception is Belief on the ToMBench<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↔</mo><annotation encoding="application/x-tex">\leftrightarrow</annotation></semantics></math>CogToM pair, where filtering produces no significant change. An exploratory factor analysis
 reveals a single common factor rather than five separable subconstructs,
-with a large unexplained residual. These findings support the
-interpretation that ToM benchmarks measure a shared construct once
-measurement noise is removed, but that roughly a quarter to a third of
-published items contribute no discriminative signal.</p>
+with a large unexplained residual. These findings point to shared structure across the three benchmarks, and they show that roughly a quarter to a third of published items contribute no discriminative signal.</p>
 <h2 id="sec:methods">2. Methods</h2>
 <p>The study uses five benchmarks in total. Three are Theory-of-Mind
 instruments sharing the AToMS five-category taxonomy (Belief, Intention,
@@ -861,25 +843,13 @@ component (69.7%/30.3%). This is consistent with the partial correlations above,
 the one pair excluding it
 (ToMBench<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↔</mo><annotation encoding="application/x-tex">\leftrightarrow</annotation></semantics></math>CogToM)
 has the lowest shrinkage.</p>
-<p><strong>Interpretation.</strong> A coherent ToM construct does exist
-and is not <em>entirely</em> reducible to general language ability, even
-as it remains partly confounded with it (some of which may reflect
-shared MCQ formatting rather than pure construct overlap).</p>
+<p><strong>Interpretation.</strong> The three ToM benchmarks capture shared performance variance that is not fully accounted for by our measures of general language ability. Whether this residual convergence reflects a distinct mental-state reasoning capacity or other shared task demands remains an open question.</p>
 <h2 id="sec:discussion">4. Discussion</h2>
 <p>Across five analyses a consistent picture emerges. ToMBench, ToMATO,
 and CogToM show substantially concordant model orderings within every
 AToMS category and across all three pairwise comparisons, and a single
-common factor underlies all three, individually and pooled. ToM as
-operationalized in these benchmarks therefore behaves as a coherent,
-largely unidimensional construct rather than five separable mental-state
-abilities.</p>
-<p>An item-level cross-fit, run independently on each of the three
-benchmark pairs to avoid fitting and evaluating the discrimination
-filter on the same items, shows that convergence <em>improves</em> once
-low-discrimination items are removed in 14 of 15 pairwise-category
-tests: the gain survives held-out evaluation, so where it appears it
-reflects genuine measurement-noise reduction rather than overfitting to
-the panel. The one exception is Belief on the
+common factor underlies all three, individually and pooled. Performance on these benchmarks is therefore better described by one dominant shared dimension than by five separable mental-state abilities, although what this dimension reflects remains an open question.</p>
+<p>The item-level cross-fit shows that filtering against an anchor estimated from separate items improves cross-benchmark agreement in most categories. However, because item selection and convergence estimation use the same model panel, this improvement may partly reflect selection for a shared performance dimension rather than noise reduction alone. Validation on independent model panels is needed to distinguish these explanations. The one exception is Belief on the
 ToMBench<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↔</mo><annotation encoding="application/x-tex">\leftrightarrow</annotation></semantics></math>CogToM
 pair, where filtering produces a small, non-significant change rather than a gain. This is a localized, category-specific caveat, not a general failure of the filtering approach.</p>
 <p>Three further cautions temper this otherwise positive reading. First,
@@ -944,20 +914,10 @@ all three benchmark pairs (Section <a data-reference="sec:results-stage1" data-
 (2) <strong>Published item counts overstate effective
 measurement</strong>: roughly a quarter to a third of items carry no
 discriminative signal (Section <a data-reference="sec:results-stage2" data-reference-type="ref" href="#sec:results-stage2">3.2</a>).
-(3) <strong>An item-level cross-fit confirms genuine filtering
-benefit</strong> for the large majority of pairwise-category tests, with
-Belief on
-ToMBench<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↔</mo><annotation encoding="application/x-tex">\leftrightarrow</annotation></semantics></math>CogToM
-the lone exception, supporting the interpretation that ToM-as-construct
-is more robust across operationalizations than raw benchmarks suggest
+(3) <strong>An item-level cross-fit shows that filtering improves agreement</strong> for the large majority of pairwise-category tests, with Belief on ToMBench<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↔</mo><annotation encoding="application/x-tex">\leftrightarrow</annotation></semantics></math>CogToM the lone exception, although this gain may partly reflect selection for a shared performance dimension rather than noise reduction alone
 (Section <a data-reference="sec:results-stage3" data-reference-type="ref" href="#sec:results-stage3">3.3</a>). (4) <strong>Factor
 analysis detects one dominant factor, not five</strong>, with a large
-unexplained residual unaligned with any AToMS category (Section <a data-reference="sec:disc-pca" data-reference-type="ref" href="#sec:disc-pca">3.4</a>). (5) <strong>Discriminant
-validity is partial but real</strong>: ToM performance correlates with
-general language ability but is not reducible to it (Section <a data-reference="sec:disc-discriminant" data-reference-type="ref" href="#sec:disc-discriminant">3.5</a>). Together, these results
-indicate that current LLM ToM benchmarks measure a coherent, largely
-unidimensional construct whose published item counts overstate the
-precision they deliver, and whose scores remain partly, but not entirely, confounded with general language ability.</p>
+unexplained residual unaligned with any AToMS category (Section <a data-reference="sec:disc-pca" data-reference-type="ref" href="#sec:disc-pca">3.4</a>). (5) <strong>Discriminant validity is partial</strong>. ToM performance correlates with general language ability, and cross-benchmark agreement is not fully accounted for by our two measures of it (Section <a data-reference="sec:disc-discriminant" data-reference-type="ref" href="#sec:disc-discriminant">3.5</a>). Together, these results suggest that current LLM ToM benchmarks capture a shared performance dimension, although the extent to which this dimension reflects a distinct mental-state reasoning capacity remains unresolved. Improving measurement precision and distinguishing ToM from broader cognitive and linguistic abilities are important priorities for future benchmark design.</p>
 <h5 id="future-work.">Future work.</h5>
 <p>Two directions follow naturally from these findings. <em>(a)</em>
 <strong>Larger and more diverse model panels.</strong> Item-level factor
