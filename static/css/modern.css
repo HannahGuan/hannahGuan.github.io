@@ -13,7 +13,7 @@
     --text-color: #333;
     --text-light: #666;
     --bg-color: #fff;
-    --bg-gray: #f8f9fa;
+    --bg-gray: #faf7f2;
     --border-color: #e1e8ed;
     --transition: all 0.3s ease;
 }
@@ -300,6 +300,11 @@ body {
 /* Sections */
 .section {
     padding: 2rem 0;
+}
+
+/* Keep anchored section titles clear of the sticky navbar */
+section[id] {
+    scroll-margin-top: 4.5rem;
 }
 
 .section-gray {
@@ -743,4 +748,118 @@ a, button {
 
 body.lightbox-open {
     overflow: hidden;
+}
+
+/* Two-column entries (Education / Experience / Teaching) */
+.entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 0.15rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.content > .entry:first-child,
+.content > h3 + .entry {
+    border-top: none;
+    padding-top: 0;
+}
+
+.entry-title {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.entry-title strong {
+    font-weight: inherit;
+}
+
+.entry-date {
+    color: var(--text-light);
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.entry-meta {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.content .entry + ul {
+    margin-top: -0.35rem;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+    .entry {
+        grid-template-columns: 1fr auto;
+        column-gap: 2rem;
+    }
+
+    .entry-date {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: right;
+        white-space: nowrap;
+        padding-top: 0.1rem;
+    }
+
+    .entry-meta {
+        grid-column: 1;
+    }
+}
+
+/* Publications */
+.content ul.pub-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.pub-list li {
+    padding: 1rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.pub-list li:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.pub-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    line-height: 1.45;
+}
+
+.pub-authors {
+    color: var(--text-light);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-top: 0.2rem;
+}
+
+.pub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    margin-top: 0.5rem;
+    font-size: 0.88rem;
+}
+
+.pub-venue {
+    display: inline-block;
+    padding: 0.12rem 0.65rem;
+    border-radius: 999px;
+    background: #e6ecec;
+    color: #3d545c;
+    font-weight: 600;
+}
+
+.pub-venue-full {
+    color: var(--text-light);
+}
+
+.content .pub-link {
+    font-weight: 500;
 }
